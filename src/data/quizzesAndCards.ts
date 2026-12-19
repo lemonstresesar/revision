@@ -2,7 +2,6 @@ import {
   ArchiveDocument,
   Flashcard,
   QuizQuestion,
-  RevisionCorrection,
   Subject,
   UE,
 } from '../types/revision';
@@ -18,9 +17,9 @@ export const UES: UE[] = [
     id: 'ue31',
     code: 'UE GI 31',
     title: 'Systèmes d’Information et Génie Logiciel',
-    shortTitle: 'SI & Génie Logiciel',
-    description: 'POO Java/Python, méthode MERISE, bases de données, UX/UI et réseaux informatiques.',
-    imagePath: '/src/assets/images/ue_software_arch_1797673778327.jpg',
+    shortTitle: 'Systèmes d’Information et Génie Logiciel',
+    description: 'Programmation Orientée Objet, Analyse et Conception II (MERISE), Bases de Données et Ergonomie, Réseaux et Technologie de la Communication.',
+    imagePath: '/images/ue-software-arch.jpg',
     imageAlt: 'Illustration isométrique d’architecture logicielle et de réseaux',
     subjectCodes: ['GI 311', 'GI 312', 'GI 313', 'GI 314'],
   },
@@ -28,9 +27,9 @@ export const UES: UE[] = [
     id: 'ue32',
     code: 'UE GI 32',
     title: 'Mathématiques Appliquées',
-    shortTitle: 'Maths Appliquées',
-    description: 'Ensembles et graphes, méthodes numériques, statistiques descriptives et Simplexe.',
-    imagePath: '/src/assets/images/ue_applied_math_1797673778162.jpg',
+    shortTitle: 'Mathématiques Appliquées',
+    description: 'Mathématiques Discrètes, Méthodes Numériques, Probabilités et Statistiques, Méthodes d’Optimisation.',
+    imagePath: '/images/ue-applied-math.jpg',
     imageAlt: 'Illustration isométrique de courbes probabilistes et polyèdres d’optimisation',
     subjectCodes: ['GI 321', 'GI 322', 'GI 323', 'GI 324'],
   },
@@ -38,9 +37,9 @@ export const UES: UE[] = [
     id: 'ue33',
     code: 'UE GI 33',
     title: 'Droit, Économie et Gestion',
-    shortTitle: 'Droit & Gestion',
-    description: 'Législation TIC camerounaise, comptabilité OHADA/SYSCOHADA et E-Commerce.',
-    imagePath: '/src/assets/images/ue_law_finance_1797673779070.jpg',
+    shortTitle: 'Droit, Économie et Gestion',
+    description: 'Droit et Aspects Juridiques des TIC, Comptabilité et Méthodes de Gestion, E-Commerce.',
+    imagePath: '/images/ue-law-finance.jpg',
     imageAlt: 'Illustration isométrique d’équilibre comptable, droit numérique et commerce',
     subjectCodes: ['GI 331', 'GI 332', 'GI 333'],
   },
@@ -50,81 +49,6 @@ export const ALL_SUBJECTS: Subject[] = [
   ...UE31_SUBJECTS,
   ...UE32_SUBJECTS,
   ...UE33_SUBJECTS,
-];
-
-export const VERIFIED_CORRECTIONS: RevisionCorrection[] = [
-  {
-    id: 'cor-gi321-q5',
-    subjectCode: 'GI 321',
-    session: 'SN',
-    title: 'Inclusion-Exclusion (120 élèves : pairs, ÷5, ÷7)',
-    pdfClaim: '120 − 75 = 45 élèves',
-    verifiedTruth: '120 − 79 = 41 élèves',
-    explanation: 'Le corrigé officiel avait sauté le détail exact : 60 + 24 + 17 − 12 − 8 − 3 + 1 = 79.',
-  },
-  {
-    id: 'cor-gi322-dich',
-    subjectCode: 'GI 322',
-    session: 'RAT',
-    title: 'Dichotomie sur x³ − 4x + 1 (tableau & itération 3)',
-    pdfClaim: 'cn = 2an + bn et f(0,3125) = −0,2233',
-    verifiedTruth: 'cn = (an + bn)/2 et f(0,3125) = −0,219482',
-    explanation: 'L’intervalle après n = 3 est [0,25 ; 0,3125] autour de la racine α₁ ≈ 0,2541.',
-  },
-  {
-    id: 'cor-gi322-nr',
-    subjectCode: 'GI 322',
-    session: 'SN',
-    title: 'Itération de Newton-Raphson (SN Q4)',
-    pdfClaim: 'x1 = 20.5 + 8x0.59 (illisible)',
-    verifiedTruth: 'x₁ = 0,5/2 + 9/(8×0,5) = 2,50',
-    explanation: 'Les fractions avaient perdu leur mise en forme dans le PDF. Aucun choix A–D ne proposait 2,50.',
-  },
-  {
-    id: 'cor-gi323-sn',
-    subjectCode: 'GI 323',
-    session: 'SN',
-    title: 'Salaires continus (N = 17)',
-    pdfClaim: 'Me ≈ 188 ; V = 661,89 ; Q3 ≈ 209,58',
-    verifiedTruth: 'Me = 190,00 ; V = 613,32 ; Q3 = 208,75',
-    explanation: 'Recalcul exact par interpolation linéaire continue et formule de König-Huygens.',
-  },
-  {
-    id: 'cor-gi323-rat',
-    subjectCode: 'GI 323',
-    session: 'RAT',
-    title: 'Variance des 40 tailles (RAT Ex2)',
-    pdfClaim: 'V = 114,28 cm² (σ = 10,69 cm)',
-    verifiedTruth: 'V = 62,25 cm² (σ = 7,89 cm)',
-    explanation: 'Le PDF avait noté 3 × 152,5² = 111 812,5 au lieu de 69 768,75.',
-  },
-  {
-    id: 'cor-gi324-sn',
-    subjectCode: 'GI 324',
-    session: 'SN',
-    title: 'Étude de cas agriculteur (calcul de Z)',
-    pdfClaim: 'Z = 4(3) + 5(2) = 26',
-    verifiedTruth: 'Z = 4(3) + 5(2) = 12 + 10 = 22',
-    explanation: 'Le couple optimal (3, 2) est juste, mais la somme 12 + 10 vaut 22 et non 26.',
-  },
-  {
-    id: 'cor-gi324-rat',
-    subjectCode: 'GI 324',
-    session: 'RAT',
-    title: 'Simplexe 4 produits (solution inadmissible)',
-    pdfClaim: 'x₁ = 6, x₃ = 6 → Zmax = 150',
-    verifiedTruth: 'x₁ = 3, x₃ = 7 → Zmax = 147',
-    explanation: 'Pour (6,0,6,0), la ressource B vaut 6 + 2(6) = 18 > 17 (contrainte violée).',
-  },
-  {
-    id: 'cor-gi313-sql',
-    subjectCode: 'GI 313',
-    session: 'RAT',
-    title: 'Syntaxe SQL de création de vue',
-    pdfClaim: 'CREATE VUE Vue_Admins AS ...',
-    verifiedTruth: 'CREATE VIEW Vue_Admins AS ...',
-    explanation: 'Erreur de francisation du mot-clé SQL standard VIEW.',
-  },
 ];
 
 export const QUIZ_QUESTIONS: QuizQuestion[] = [
@@ -277,7 +201,6 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     ],
     correctIndex: 1,
     explanation: 'La norme SQL impose le mot-clé anglais VIEW.',
-    correctedPdfNote: 'Correction appliquée : le corrigé PDF RAT écrivait « CREATE VUE ».',
   },
   {
     id: 'q-313-5',
@@ -357,7 +280,6 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     options: ['45', '41', '30', '79'],
     correctIndex: 1,
     explanation: '|P∪C∪M| = 60 + 24 + 17 − (12 + 8 + 3) + 1 = 79. Donc 120 − 79 = 41 élèves.',
-    correctedPdfNote: 'Correction vérifiée : le corrigé PDF SN indiquait 45 par erreur de calcul.',
   },
   {
     id: 'q-321-2',
@@ -405,7 +327,6 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     options: ['−0,875000', '+0,015625', '−0,219482', '−0,223300'],
     correctIndex: 2,
     explanation: '0,3125³ − 4(0,3125) + 1 = 0,030517578 − 1,25 + 1 = −0,219482.',
-    correctedPdfNote: 'Correction vérifiée : le corrigé PDF RAT donnait −0,2233.',
   },
   {
     id: 'q-322-3',
@@ -438,7 +359,6 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     options: ['114,28 cm²', '62,25 cm²', '7,89 cm²', '10,69 cm²'],
     correctIndex: 1,
     explanation: 'Σnᵢxᵢ²/40 − 167² = 27 951,25 − 27 889 = 62,25 cm² (écart-type σ = 7,89 cm).',
-    correctedPdfNote: 'Correction vérifiée : le corrigé PDF RAT annonçait 114,28 cm².',
   },
   {
     id: 'q-323-2',
@@ -449,7 +369,6 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     options: ['180,00 FCFA', '188,00 FCFA', '190,00 FCFA', '195,50 FCFA'],
     correctIndex: 2,
     explanation: 'Rang médian = 8,5 dans [180 ; 200[ (effectif cumulé avant = 6, effectif classe = 5) → 180 + (2,5/5)×20 = 190 FCFA.',
-    correctedPdfNote: 'Correction vérifiée : le corrigé PDF SN arrondissait à 188 FCFA.',
   },
 
   // GI 324 Optimisation
@@ -471,15 +390,14 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     question: 'Pour l’agriculteur (Max Z = 4x + 5y ; 2x+y≤8, x+2y≤7, y≤3), quel est l’optimum exact ?',
     options: ['(2, 4) → Z = 28', '(4, 2) → Z = 26', '(3, 2) → Z = 22', '(2, 3) → Z = 23'],
     correctIndex: 2,
-    explanation: 'Au sommet (3, 2) : 2(3)+2=8, 3+2(2)=7, 2≤3 et Z = 4(3) + 5(2) = 12 + 10 = 22 (et non 26 !).',
-    correctedPdfNote: 'Correction vérifiée : le corrigé PDF SN écrivait 4(3) + 5(2) = 26.',
+    explanation: 'Au sommet (3, 2) : 2(3)+2=8, 3+2(2)=7, 2≤3 et Z = 4(3) + 5(2) = 12 + 10 = 22.',
   },
   {
     id: 'q-324-3',
     subjectCode: 'GI 324',
     ueId: 'ue32',
     session: 'RAT',
-    question: 'Dans le Simplexe à 4 produits (RAT Ex1), quel est le VÉRITABLE optimum admissible ?',
+    question: 'Dans le Simplexe à 4 produits (RAT Ex1), quel est l’optimum admissible ?',
     options: [
       'x₁=6, x₃=6 → Zmax = 150',
       'x₁=3, x₃=7 → Zmax = 147',
@@ -487,8 +405,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
       'x₃=8, x₁=0 → Zmax = 144',
     ],
     correctIndex: 1,
-    explanation: 'La solution (6,0,6,0) viole la ressource B (18 > 17). L’optimum exact est (3,0,7,0) : A=41≤42, B=17≤17, C=24≤24 → Z=147.',
-    correctedPdfNote: 'Correction vérifiée : le corrigé PDF RAT proposait (6,0,6,0), inadmissible.',
+    explanation: 'La solution (6,0,6,0) dépasse la ressource B (18 > 17). L’optimum admissible est (3,0,7,0) : A=41≤42, B=17≤17, C=24≤24 → Z=147.',
   },
 
   // GI 331 Droit TIC
@@ -764,7 +681,12 @@ export const ARCHIVE_DOCUMENTS: ArchiveDocument[] = [
     session: 'SN',
     pages: 11,
     driveUrl: 'https://drive.google.com/file/d/1aRon8fi-wPThR3NwGcHaIUojzAca03TH/view?usp=drive_web',
-    contents: ['GI 311 POO (cours + UML Java)', 'GI 312 MERISE (flux, MCT, MOT)', 'GI 313 Excel BD / Commissariat / UX', 'GI 314 Réseaux (20 QCM + topologie)'],
+    contents: [
+      'GI 311 · Programmation Orientée Objet (cours + UML Java)',
+      'GI 312 · Analyse et Conception des Systèmes d’Information II (MERISE : flux, MCT, MOT)',
+      'GI 313 · Bases de Données et Ergonomie (Excel BD / Commissariat / UX)',
+      'GI 314 · Réseaux et Technologie de la Communication (QCM + topologie)',
+    ],
   },
   {
     id: 'doc-rat-ue31',
@@ -773,7 +695,12 @@ export const ARCHIVE_DOCUMENTS: ArchiveDocument[] = [
     session: 'RAT',
     pages: 6,
     driveUrl: 'https://drive.google.com/file/d/1BCBOZ_JNzehhAmhXDIN-YubDeoq__zii/view?usp=drive_web',
-    contents: ['GI 311 QCM + Python Personne', 'GI 312 MERISE (cours + inscription)', 'GI 313 DF, SQL, ML, UX', 'GI 314 Réseaux (10 QCM)'],
+    contents: [
+      'GI 311 · Programmation Orientée Objet (QCM + Python Personne)',
+      'GI 312 · Analyse et Conception des Systèmes d’Information II (MERISE)',
+      'GI 313 · Bases de Données et Ergonomie (DF, SQL, ML, UX)',
+      'GI 314 · Réseaux et Technologie de la Communication (10 QCM)',
+    ],
   },
   {
     id: 'doc-sn-ue32',
@@ -782,7 +709,12 @@ export const ARCHIVE_DOCUMENTS: ArchiveDocument[] = [
     session: 'SN',
     pages: 9,
     driveUrl: 'https://drive.google.com/file/d/13bQ6M7jliWqroxoX5YnmkJW0GKIs2S6v/view?usp=drive_web',
-    contents: ['GI 321 Maths discrètes (10 QCM)', 'GI 322 IEEE 754, Newton, Lagrange', 'GI 323 Salaires continus', 'GI 324 QCM + Agriculteur'],
+    contents: [
+      'GI 321 · Mathématiques Discrètes (10 QCM)',
+      'GI 322 · Méthodes Numériques (IEEE 754, Newton, Lagrange)',
+      'GI 323 · Probabilités et Statistiques (Salaires continus)',
+      'GI 324 · Méthodes d’Optimisation (QCM + Agriculteur)',
+    ],
   },
   {
     id: 'doc-rat-ue32',
@@ -791,7 +723,11 @@ export const ARCHIVE_DOCUMENTS: ArchiveDocument[] = [
     session: 'RAT',
     pages: 5,
     driveUrl: 'https://drive.google.com/file/d/1KYswMIoo8GxrMxSn88VJSPvj6WPHm1g5/view?usp=drive_web',
-    contents: ['GI 322 Dichotomie + 10 QCM', 'GI 323 Livres lus + 40 tailles', 'GI 324 Simplexe 4 produits + Min Z'],
+    contents: [
+      'GI 322 · Méthodes Numériques (Dichotomie + 10 QCM)',
+      'GI 323 · Probabilités et Statistiques (Livres lus + 40 tailles)',
+      'GI 324 · Méthodes d’Optimisation (Simplexe 4 produits + Min Z)',
+    ],
   },
   {
     id: 'doc-sn-ue33',
@@ -800,7 +736,11 @@ export const ARCHIVE_DOCUMENTS: ArchiveDocument[] = [
     session: 'SN',
     pages: 7,
     driveUrl: 'https://drive.google.com/file/d/1oYNiosGQP3SFqhGsHYLzJ8SK4qhSH23W/view?usp=drive_web',
-    contents: ['GI 331 Droit des TIC', 'GI 332 Entreprise BM + Bilans ABC', 'GI 333 E-Commerce'],
+    contents: [
+      'GI 331 · Droit et Aspects Juridiques des TIC',
+      'GI 332 · Comptabilité et Méthodes de Gestion (Entreprise BM + Bilans ABC)',
+      'GI 333 · E-Commerce',
+    ],
   },
   {
     id: 'doc-rat-ue33',
@@ -809,6 +749,10 @@ export const ARCHIVE_DOCUMENTS: ArchiveDocument[] = [
     session: 'RAT',
     pages: 3,
     driveUrl: 'https://drive.google.com/file/d/1GaQ8kXi6m7FOeeAmLHPLmDKxPYcOBUY_/view?usp=drive_web',
-    contents: ['GI 331 Droit des TIC', 'GI 332 OHADA (25 QCM)', 'GI 333 E-Commerce'],
+    contents: [
+      'GI 331 · Droit et Aspects Juridiques des TIC',
+      'GI 332 · Comptabilité et Méthodes de Gestion (OHADA, QCM)',
+      'GI 333 · E-Commerce',
+    ],
   },
 ];

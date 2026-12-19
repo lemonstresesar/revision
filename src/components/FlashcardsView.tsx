@@ -51,6 +51,15 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
   const safeIdx = deck.length > 0 ? Math.min(index, deck.length - 1) : 0;
   const current = deck[safeIdx];
 
+  const handleRate = (status: CardStatus) => {
+    if (!current) return;
+    onRateCard(current.id, status);
+    setFlipped(false);
+    if (deck.length > 1) {
+      setIndex((i) => (i + 1) % deck.length);
+    }
+  };
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement) return;
@@ -63,20 +72,15 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
       } else if (e.key === 'ArrowLeft' && deck.length > 0) {
         setFlipped(false);
         setIndex((i) => (i - 1 + deck.length) % deck.length);
+      } else if (e.key === '1' && current) {
+        handleRate('review');
+      } else if (e.key === '2' && current) {
+        handleRate('mastered');
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [current, deck.length]);
-
-  const handleRate = (status: CardStatus) => {
-    if (!current) return;
-    onRateCard(current.id, status);
-    setFlipped(false);
-    if (deck.length > 1) {
-      setIndex((i) => (i + 1) % deck.length);
-    }
-  };
+  });
 
   const handleCreateSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -103,17 +107,27 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
 
   const masteredCount = allCards.filter((c) => progress.cardStatuses[c.id] === 'mastered').length;
   const reviewCount = allCards.filter((c) => progress.cardStatuses[c.id] === 'review').length;
+  const masteryPct = Math.round((masteredCount / Math.max(1, allCards.length)) * 100);
 
   return (
-    <div className="space-y-7 max-w-3xl mx-auto">
+    <div className="space-y-7 max-w-3xl mx-auto animate-enter">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div className="space-y-1.5">
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+        <div className="space-y-2">
+          <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
             Flashcards
           </h1>
           <p className="text-sm text-slate-600 tabular-nums">
             {masteredCount} maîtrisée{masteredCount > 1 ? 's' : ''} · {reviewCount} à revoir · {allCards.length} carte{allCards.length > 1 ? 's' : ''} au total
           </p>
+          <div className="flex items-center gap-3 max-w-xs">
+            <div className="h-1.5 flex-1 rounded-full bg-slate-200 overflow-hidden">
+              <div
+                className="h-full rounded-full bg-emerald-600 transition-all duration-300"
+                style={{ width: `${masteryPct}%` }}
+              />
+            </div>
+            <span className="text-xs font-mono tabular-nums text-slate-500">{masteryPct}%</span>
+          </div>
         </div>
 
         <button
@@ -129,10 +143,10 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
       {showCreate && (
         <form
           onSubmit={handleCreateSubmit}
-          className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4 shadow-xs"
+          className="animate-pop rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4 shadow-xs"
         >
-          <h2 className="text-base font-semibold text-slate-900">
-            Ajouter une flashcard personnelle
+          <h2 className="text-lg font-bold text-slate-900">
+            Ajouter une fiche personnelle
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <label className="text-xs font-medium text-slate-600">
@@ -144,7 +158,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
               >
                 {ALL_SUBJECTS.map((s) => (
                   <option key={s.code} value={s.code}>
-                    {s.code} — {s.shortTitle}
+                    {s.code} — {s.title}
                   </option>
                 ))}
               </select>
@@ -170,7 +184,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
               className="mt-1 block w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none"
             />
           </label>
-          {formError && <p className="text-xs text-rose-700">{formError}</p>}
+          {formError && <p className="text-xs text-rose-600">{formError}</p>}
           <div className="flex justify-end gap-2">
             <button
               type="button"
@@ -198,7 +212,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
               type="button"
               onClick={() => { setUeFilter(id); setIndex(0); setFlipped(false); }}
               className={`px-3 py-1.5 text-xs font-medium rounded-lg cursor-pointer ${
-                ueFilter === id ? 'bg-white text-blue-700 font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                ueFilter === id ? 'bg-white text-blue-600 font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               {label}
@@ -213,7 +227,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
               type="button"
               onClick={() => { setStatusFilter(id); setIndex(0); setFlipped(false); }}
               className={`px-3 py-1.5 text-xs font-medium rounded-lg whitespace-nowrap cursor-pointer ${
-                statusFilter === id ? 'bg-white text-blue-700 font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                statusFilter === id ? 'bg-white text-blue-600 font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               {label}
@@ -228,7 +242,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
         </div>
       ) : (
         <div className="space-y-5">
-          {/* Interactive 3D flip button */}
+          {/* Tactile 3D Flashcard */}
           <button
             type="button"
             onClick={() => setFlipped((f) => !f)}
@@ -241,31 +255,31 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
               }`}
             >
               {/* Front */}
-              <div className="absolute inset-0 backface-hidden rounded-2xl border border-slate-200 bg-white p-7 flex flex-col justify-between shadow-xs">
-                <div className="flex items-center justify-between text-xs text-slate-500">
-                  <span className="font-mono">
+              <div className="absolute inset-0 backface-hidden rounded-2xl border border-slate-200 bg-white overflow-hidden flex flex-col justify-between shadow-sm">
+                <div className="px-7 py-3.5 border-b border-slate-100 bg-slate-50 flex items-center justify-between text-xs text-slate-500">
+                  <span className="font-mono font-medium text-blue-600">
                     {current.subjectCode} · {current.tag}
                   </span>
                   <span className="font-mono tabular-nums">{safeIdx + 1} / {deck.length}</span>
                 </div>
-                <p className="text-xl sm:text-2xl font-semibold leading-snug text-slate-900 text-center px-2">
+                <p className="text-xl sm:text-2xl font-bold leading-snug text-slate-900 text-center px-7">
                   {current.front}
                 </p>
-                <div className="text-center text-xs text-blue-700 font-medium">
-                  Cliquez ou appuyez sur Espace pour voir la réponse
+                <div className="pb-5 text-center text-xs text-blue-600 font-medium">
+                  Touchez la carte ou appuyez sur Espace pour la retourner
                 </div>
               </div>
 
               {/* Back */}
-              <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-2xl border border-blue-200 bg-blue-50 p-7 flex flex-col justify-between shadow-xs">
-                <div className="flex items-center justify-between text-xs text-blue-700 font-semibold">
+              <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-2xl border border-blue-200 bg-blue-50/90 overflow-hidden flex flex-col justify-between shadow-sm">
+                <div className="px-7 py-3.5 border-b border-blue-200/70 bg-blue-100/60 flex items-center justify-between text-xs text-blue-700 font-semibold">
                   <span>Réponse</span>
                   <span className="font-mono">{current.subjectCode}</span>
                 </div>
-                <p className="text-base sm:text-lg leading-relaxed whitespace-pre-line text-slate-900 text-center px-2">
+                <p className="text-base sm:text-lg leading-relaxed whitespace-pre-line text-slate-900 text-center px-7 font-medium">
                   {current.back}
                 </p>
-                <div className="text-center text-xs text-slate-600">
+                <div className="pb-5 text-center text-xs text-slate-600">
                   Évaluez votre maîtrise ci-dessous
                 </div>
               </div>
@@ -298,7 +312,7 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
                     onDeleteCustomCard(current.id);
                     setFlipped(false);
                   }}
-                  className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border border-rose-200 bg-white text-rose-700 hover:bg-rose-50 cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl border border-rose-200 bg-white text-rose-600 hover:bg-rose-50 cursor-pointer"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -324,6 +338,9 @@ export const FlashcardsView: React.FC<FlashcardsViewProps> = ({
               </button>
             </div>
           </div>
+          <p className="text-[11px] text-slate-400 hidden sm:block text-center">
+            Raccourcis clavier : Espace retourner · ←/→ naviguer · 1 À revoir · 2 Maîtrisée
+          </p>
         </div>
       )}
     </div>

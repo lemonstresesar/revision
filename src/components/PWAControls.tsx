@@ -26,7 +26,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
   const baseClass =
     variant === 'solid'
       ? 'min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer'
-      : 'min-h-[42px] inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:border-blue-300 hover:text-blue-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer';
+      : 'min-h-[40px] inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:border-blue-300 hover:text-blue-600 transition-colors whitespace-nowrap shrink-0 cursor-pointer';
 
   if (isInstallable) {
     return (
@@ -56,9 +56,9 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
             aria-modal="true"
             aria-labelledby="pwa-guide-title"
           >
-            <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
+            <div className="animate-pop w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
               <div className="flex items-start justify-between gap-4">
-                <h3 id="pwa-guide-title" className="text-lg font-semibold text-slate-900">
+                <h3 id="pwa-guide-title" className="text-lg font-bold text-slate-900">
                   Installer revision hors ligne
                 </h3>
                 <button

@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  AlertTriangle,
   ArrowRight,
   CheckCircle2,
+  Flame,
   RotateCcw,
   XCircle,
 } from 'lucide-react';
@@ -29,6 +29,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
   const [selected, setSelected] = useState<number | null>(null);
   const [sessionCorrect, setSessionCorrect] = useState(0);
   const [sessionAnswered, setSessionAnswered] = useState(0);
+  const [streak, setStreak] = useState(0);
   const [finished, setFinished] = useState(false);
 
   useEffect(() => {
@@ -39,6 +40,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
       setSelected(null);
       setSessionCorrect(0);
       setSessionAnswered(0);
+      setStreak(0);
       setFinished(false);
       onClearInitialSubject();
     }
@@ -61,6 +63,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
     setSelected(null);
     setSessionCorrect(0);
     setSessionAnswered(0);
+    setStreak(0);
     setFinished(false);
   };
 
@@ -71,7 +74,12 @@ export const QuizView: React.FC<QuizViewProps> = ({
     const isCorrect = optIdx === current.correctIndex;
     setSelected(optIdx);
     setSessionAnswered((n) => n + 1);
-    if (isCorrect) setSessionCorrect((n) => n + 1);
+    if (isCorrect) {
+      setSessionCorrect((n) => n + 1);
+      setStreak((s) => s + 1);
+    } else {
+      setStreak(0);
+    }
     onAnswerQuestion(current.id, optIdx, isCorrect);
   };
 
@@ -105,18 +113,26 @@ export const QuizView: React.FC<QuizViewProps> = ({
   const totalCorrectHistory = Object.values(progress.quizAnswers).filter((a) => a.isCorrect).length;
 
   return (
-    <div className="space-y-7 max-w-4xl mx-auto">
-      <div className="space-y-1.5">
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">
-          Entraînement QCM
-        </h1>
-        <p className="text-sm text-slate-600">
-          {QUIZ_QUESTIONS.length} questions issues des examens SN et Rattrapage · Historique global :{' '}
-          <span className="font-mono tabular-nums font-semibold text-slate-900">
-            {totalCorrectHistory}/{totalAnsweredHistory}
-          </span>{' '}
-          bonnes réponses.
-        </p>
+    <div className="space-y-7 max-w-4xl mx-auto animate-enter">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div className="space-y-1.5">
+          <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+            Entraînement QCM
+          </h1>
+          <p className="text-sm text-slate-600">
+            {QUIZ_QUESTIONS.length} questions issues des examens SN et Rattrapage · Historique global :{' '}
+            <span className="font-mono tabular-nums font-semibold text-slate-900">
+              {totalCorrectHistory}/{totalAnsweredHistory}
+            </span>{' '}
+            bonnes réponses.
+          </p>
+        </div>
+        {streak >= 2 && !finished && (
+          <div className="animate-pop inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
+            <Flame className="h-4 w-4" />
+            Série de {streak} bonnes réponses
+          </div>
+        )}
       </div>
 
       {/* Filters */}
@@ -134,7 +150,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
               onClick={() => resetRun(tab.id as UEId | 'all', 'all', sessionFilter)}
               className={`px-3 py-1.5 text-xs font-medium rounded-lg whitespace-nowrap cursor-pointer ${
                 ueFilter === tab.id && subjectFilter === 'all'
-                  ? 'bg-white text-blue-700 font-semibold shadow-xs'
+                  ? 'bg-white text-blue-600 font-semibold shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -148,12 +164,12 @@ export const QuizView: React.FC<QuizViewProps> = ({
           <select
             value={subjectFilter}
             onChange={(e) => resetRun('all', e.target.value, sessionFilter)}
-            className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-800 hover:border-blue-300 cursor-pointer"
+            className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-800 hover:border-blue-400 cursor-pointer max-w-[260px] sm:max-w-sm"
           >
             <option value="all">Toutes les matières</option>
             {ALL_SUBJECTS.map((s) => (
               <option key={s.code} value={s.code}>
-                {s.code} — {s.shortTitle}
+                {s.code} — {s.title}
               </option>
             ))}
           </select>
@@ -167,7 +183,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
               onClick={() => resetRun(ueFilter, subjectFilter, s)}
               className={`px-2.5 py-1.5 text-xs font-medium rounded-lg whitespace-nowrap cursor-pointer ${
                 sessionFilter === s
-                  ? 'bg-white text-blue-700 font-semibold shadow-xs'
+                  ? 'bg-white text-blue-600 font-semibold shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -191,7 +207,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
           </button>
         </div>
       ) : finished ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center space-y-5 shadow-xs">
+        <div className="animate-pop rounded-2xl border border-slate-200 bg-white p-8 text-center space-y-5 shadow-xs">
           <div className="mx-auto h-14 w-14 rounded-2xl bg-emerald-50 flex items-center justify-center">
             <CheckCircle2 className="h-8 w-8 text-emerald-600" />
           </div>
@@ -218,10 +234,10 @@ export const QuizView: React.FC<QuizViewProps> = ({
         </div>
       ) : (
         current && (
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 space-y-6 shadow-xs">
+          <div key={current.id} className="animate-enter rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 space-y-6 shadow-xs">
             <div className="flex items-center justify-between text-xs text-slate-500">
               <div className="flex items-center gap-2 font-mono">
-                <span className="font-semibold text-blue-700">{current.subjectCode}</span>
+                <span className="font-semibold text-blue-600">{current.subjectCode}</span>
                 <span aria-hidden="true">·</span>
                 <span>{current.session}</span>
               </div>
@@ -230,14 +246,14 @@ export const QuizView: React.FC<QuizViewProps> = ({
               </span>
             </div>
 
-            <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
+            <div className="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
               <div
                 className="h-full rounded-full bg-blue-600 transition-transform origin-left duration-300"
                 style={{ transform: `scaleX(${(index + 1) / pool.length})` }}
               />
             </div>
 
-            <h2 className="text-lg sm:text-xl font-semibold leading-snug text-slate-900">
+            <h2 className="text-lg sm:text-xl font-bold leading-snug text-slate-900">
               {current.question}
             </h2>
 
@@ -246,7 +262,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                 const isPicked = selected === optIdx;
                 const isAnswer = optIdx === current.correctIndex;
                 let styleClass =
-                  'border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/40 text-slate-800';
+                  'border-slate-200 bg-slate-50/70 hover:border-blue-400 hover:bg-blue-50/40 text-slate-800';
 
                 if (selected !== null) {
                   if (isAnswer) {
@@ -254,7 +270,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                   } else if (isPicked) {
                     styleClass = 'border-rose-300 bg-rose-50 text-rose-950';
                   } else {
-                    styleClass = 'border-slate-100 bg-slate-50 text-slate-400';
+                    styleClass = 'border-slate-100 bg-slate-50/50 text-slate-400';
                   }
                 }
 
@@ -294,7 +310,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                 Astuce clavier : appuyez sur 1 à 4 pour répondre, puis Entrée pour passer à la suite.
               </p>
             ) : (
-              <div className="space-y-4 pt-2">
+              <div className="animate-pop space-y-4 pt-2">
                 <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2">
                   <div className="text-xs font-semibold text-slate-700">
                     Explication détaillée
@@ -302,12 +318,6 @@ export const QuizView: React.FC<QuizViewProps> = ({
                   <p className="text-sm leading-relaxed text-slate-700">
                     {current.explanation}
                   </p>
-                  {current.correctedPdfNote && (
-                    <p className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-900 pt-1">
-                      <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
-                      {current.correctedPdfNote}
-                    </p>
-                  )}
                 </div>
 
                 <div className="flex justify-end">

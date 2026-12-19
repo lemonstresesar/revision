@@ -18,7 +18,28 @@ export function getDefaultProgress(): RevisionProgress {
     lastSubjectCode: 'GI 311',
     streakDays: 1,
     lastStudyDate: getTodayIso(),
+    onboardingDone: false,
   };
+}
+
+export function hasRecordedActivity(progress: Partial<RevisionProgress>): boolean {
+  return (
+    Object.keys(progress.completedSections ?? {}).length > 0 ||
+    Object.keys(progress.quizAnswers ?? {}).length > 0 ||
+    Object.keys(progress.starterScores ?? {}).length > 0 ||
+    Object.keys(progress.cardStatuses ?? {}).length > 0 ||
+    (Array.isArray(progress.customCards) && progress.customCards.length > 0)
+  );
+}
+
+export function shouldShowWelcome(progress: RevisionProgress, search = ''): boolean {
+  if (search) {
+    const params = new URLSearchParams(search);
+    if (params.get('autostart') === '1') return false;
+    const requestedView = params.get('view');
+    if (requestedView && requestedView !== 'welcome') return false;
+  }
+  return !progress.onboardingDone;
 }
 
 export function loadProgress(): RevisionProgress {
@@ -27,6 +48,10 @@ export function loadProgress(): RevisionProgress {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return getDefaultProgress();
     const parsed = JSON.parse(raw) as Partial<RevisionProgress>;
+    const inferredDone =
+      typeof parsed.onboardingDone === 'boolean'
+        ? parsed.onboardingDone
+        : hasRecordedActivity(parsed);
     return {
       ...getDefaultProgress(),
       ...parsed,
@@ -36,6 +61,7 @@ export function loadProgress(): RevisionProgress {
       cardStatuses: parsed.cardStatuses ?? {},
       customCards: Array.isArray(parsed.customCards) ? parsed.customCards : [],
       importedNotes: Array.isArray(parsed.importedNotes) ? parsed.importedNotes : [],
+      onboardingDone: inferredDone,
     };
   } catch {
     return getDefaultProgress();

@@ -3,32 +3,32 @@ import { Subject } from '../types/revision';
 export const UE32_SUBJECTS: Subject[] = [
   {
     code: 'GI 321',
-    shortTitle: 'Maths Discrètes',
+    shortTitle: 'Mathématiques Discrètes',
     title: 'Mathématiques Discrètes',
     ueId: 'ue32',
     description:
-      'Théorie des ensembles, diagrammes de Venn, principe d’inclusion-exclusion (erreur corrigée du PDF), multigraphes et poignées de main K₁₀.',
+      'Théorie des ensembles, diagrammes de Venn, principe d’inclusion-exclusion, multigraphes et poignées de main K₁₀.',
     estimatedMinutes: 25,
     hasLab: 'venn-graph',
     keyPoints: [
       'Un ensemble est une collection d’objets bien définis selon un critère objectif (pas subjectif comme « honnête » ou « efficace »).',
       'Inclusion-Exclusion (3 ensembles) : |A ∪ B ∪ C| = |A|+|B|+|C| − |A∩B| − |A∩C| − |B∩C| + |A∩B∩C|.',
-      'Correction SN Q5 : sur 120 élèves (pairs, ÷5, ÷7), |A∪B∪C| = 79 donc 41 n’en choisissent aucune (le corrigé PDF donnait 45 par erreur).',
+      'Application SN Q5 : sur 120 élèves (pairs, ÷5, ÷7), |A∪B∪C| = 79 donc 41 n’en choisissent aucune.',
       'Poignées de main entre n personnes = taille (nombre d’arêtes) du graphe complet Kn = n(n − 1) / 2. Pour n = 10 → 45.',
     ],
     sections: [
       {
         id: 'gi321-correction-q5',
-        title: 'Inclusion-Exclusion : démonstration corrigée (SN Q5 & Q6)',
+        title: 'Inclusion-Exclusion : démonstration détaillée (SN Q5 & Q6)',
         session: 'SN',
         kind: 'exercice',
-        summary: 'Vérification complète de la question des 120 élèves et de celle des langues.',
+        summary: 'Résolution complète de l’exercice des 120 élèves et lecture du diagramme de Venn.',
         blocks: [
           {
-            type: 'correction',
-            title: 'Erreur détectée dans le corrigé PDF officiel (SN GI 321 Q5)',
+            type: 'callout',
+            title: 'Méthode clé (SN GI 321 Q5)',
             content:
-              'Le corrigé officiel donnait 120 − 75 = 45 en omettant les intersections exactes. Le vrai calcul donne |A ∪ B ∪ C| = 60 + 24 + 17 − 12 − 8 − 3 + 1 = 79, soit 120 − 79 = 41 élèves sans aucune des 3 matières.',
+              'Toujours retrancher les intersections doubles puis ré-ajouter l’intersection triple : |A ∪ B ∪ C| = 60 + 24 + 17 − 12 − 8 − 3 + 1 = 79, soit 120 − 79 = 41 élèves sans aucune des 3 matières.',
           },
           {
             type: 'formula',
@@ -75,28 +75,28 @@ export const UE32_SUBJECTS: Subject[] = [
     title: 'Méthodes Numériques',
     ueId: 'ue32',
     description:
-      'IEEE 754 simple précision, Dichotomie (tableau corrigé exact), Newton-Raphson, Point fixe, Lagrange, différences divisées et quadrature.',
+      'IEEE 754 simple précision, Dichotomie, Newton-Raphson, Point fixe, Lagrange, différences divisées et quadrature.',
     estimatedMinutes: 35,
     hasLab: 'dichotomy-ieee',
     keyPoints: [
       'IEEE 754 simple précision (32 bits) : 1 bit signe + 8 bits exposant biaisé (+127) + 23 bits mantisse (bit 1 implicite).',
-      'Dichotomie : cn = (an + bn) / 2 (et non 2an + bn). Repose sur le Théorème des Valeurs Intermédiaires (TVI).',
+      'Dichotomie : cn = (an + bn) / 2. Repose sur le Théorème des Valeurs Intermédiaires (TVI).',
       'Convergence du point fixe : |g′(x)| < 1 au voisinage de la racine.',
       'Polynôme d’interpolation passant par N points distincts : degré au plus N − 1.',
     ],
     sections: [
       {
         id: 'gi322-dichotomie',
-        title: 'Dichotomie exacte sur f(x) = x³ − 4x + 1 (RAT Ex1)',
+        title: 'Dichotomie sur f(x) = x³ − 4x + 1 (RAT Ex1)',
         session: 'RAT',
         kind: 'exercice',
-        summary: 'Tableau recalculé sans faute sur [0, 1] — testez-le dans le Labo.',
+        summary: 'Tableau des itérations sur [0, 1] — testez-le dans le Labo.',
         blocks: [
           {
-            type: 'correction',
-            title: 'Deux erreurs corrigées dans le PDF RAT GI 322',
+            type: 'callout',
+            title: 'Principe de l’exercice (RAT GI 322)',
             content:
-              'Le corrigé officiel affichait la formule erronée « cn = 2an + bn » (au lieu de (an + bn)/2) et donnait f(0,3125) = −0,2233. La valeur exacte est f(0,3125) = −0,219482. Notez aussi que f(0) = 1 > 0, f(1) = −2 < 0 et f(2) = 1 > 0 : il existe donc DEUX racines dans [0, 2] (α₁ ≈ 0,2541 et α₂ ≈ 1,8608).',
+              'À chaque étape, on calcule le milieu cₙ = (aₙ + bₙ) / 2 puis le signe de f(cₙ). On obtient f(0,3125) = −0,219482. Notez que f(0) = 1 > 0, f(1) = −2 < 0 et f(2) = 1 > 0 : il existe deux racines dans [0, 2] (α₁ ≈ 0,2541 et α₂ ≈ 1,8608).',
           },
           {
             type: 'table',
@@ -130,10 +130,10 @@ export const UE32_SUBJECTS: Subject[] = [
               '85 = 64 + 16 + 4 + 1 = (1010101)₂   |   0,125 = 1/8 = (0,001)₂\n85,125 = 1010101,001₂ = 1,010101001₂ × 2⁶\n• Signe : 0 (positif)\n• Exposant biaisé : 6 + 127 = 133 = (10000101)₂\n• Mantisse (23 bits) : 01010100100000000000000\nRésultat : 0 10000101 01010100100000000000000 (choix B)',
           },
           {
-            type: 'correction',
-            title: 'Typographie corrigée sur Newton-Raphson (SN Q3 & Q4)',
+            type: 'callout',
+            title: 'Formules de Newton-Raphson (SN Q3 & Q4)',
             content:
-              'Q3 : xₙ₊₁ = ½ (xₙ + R/xₙ) calcule √R. Q4 : xₙ₊₁ = xₙ/2 + 9/(8xₙ) avec x₀ = 0,5 donne x₁ = 0,25 + 9/4 = 0,25 + 2,25 = 2,50 (et converge vers √(9/4) = 1,5). Aucun des choix A–D du sujet ne contenait 2,50.',
+              'Q3 : xₙ₊₁ = ½ (xₙ + R/xₙ) calcule √R. Q4 : xₙ₊₁ = xₙ/2 + 9/(8xₙ) avec x₀ = 0,5 donne x₁ = 0,25 + 9/4 = 0,25 + 2,25 = 2,50 (et converge vers √(9/4) = 1,5).',
           },
           {
             type: 'bullets',
@@ -150,32 +150,32 @@ export const UE32_SUBJECTS: Subject[] = [
   },
   {
     code: 'GI 323',
-    shortTitle: 'Probabilités & Stats',
+    shortTitle: 'Probabilités et Statistiques',
     title: 'Probabilités et Statistiques',
     ueId: 'ue32',
     description:
-      'Séries discrètes et regroupées en classes, moyenne, médiane, quartiles, variance, écart-type et asymétrie — avec recalcul exact des deux corrigés.',
+      'Séries discrètes et regroupées en classes, moyenne, médiane, quartiles, variance, écart-type et asymétrie.',
     estimatedMinutes: 30,
     hasLab: 'stats-grouped',
     keyPoints: [
       'Formule de König-Huygens : V(X) = (1/N) Σ nᵢ xᵢ² − x̄². L’écart-type est σ = √V(X).',
       'Pour une série continue en classes, l’histogramme corrige les hauteurs selon l’amplitude (hᵢ = fᵢ / aᵢ).',
       'Médiane & quartiles continus : interpolation linéaire dans la classe cible.',
-      'Correction majeure : sur le tableau des 40 tailles (RAT Ex2), la vraie variance est 62,25 cm² (σ = 7,89 cm) et non 114,28.',
+      'Sur le tableau des 40 tailles (RAT Ex2), la variance est V(X) = 62,25 cm² (σ = 7,89 cm).',
     ],
     sections: [
       {
         id: 'gi323-correction-sn-rat',
-        title: 'Recalcul exact des séries en classes (SN & RAT)',
+        title: 'Séries regroupées en classes (SN & RAT)',
         session: 'LES DEUX',
         kind: 'exercice',
-        summary: 'Comparez vos calculs avec les valeurs vérifiées au centième près dans le Labo.',
+        summary: 'Synthèse des résultats complets — testez les paramètres dans le Labo.',
         blocks: [
           {
-            type: 'correction',
-            title: 'Erreurs arithmétiques corrigées dans les deux PDF',
+            type: 'callout',
+            title: 'Résultats détaillés par interpolation continue',
             content:
-              '• SN Salaires (N = 17) : le PDF indiquait Me ≈ 188, V = 661,89 et Q3 ≈ 209,58. Les vraies valeurs par interpolation continue sont : x̄ = 188,82 FCFA, Me = 190,00 FCFA, V = 613,32 (σ = 24,77), Q1 = 174,17, Q3 = 208,75.\n• RAT Tailles (N = 40) : le PDF avait mal calculé Σnᵢxᵢ² (notamment 3 × 152,5² = 69 768,75 et non 111 812,5). Les vraies valeurs sont : x̄ = 167,00 cm, V = 62,25 cm², σ = 7,89 cm.',
+              '• SN Salaires (N = 17) : x̄ = 188,82 FCFA, Me = 190,00 FCFA, V = 613,32 (σ = 24,77), Q1 = 174,17, Q3 = 208,75.\n• RAT Tailles (N = 40) : x̄ = 167,00 cm, V = 62,25 cm², σ = 7,89 cm.',
           },
           {
             type: 'table',
@@ -202,18 +202,18 @@ export const UE32_SUBJECTS: Subject[] = [
   },
   {
     code: 'GI 324',
-    shortTitle: 'Optimisation / Simplexe',
+    shortTitle: 'Méthodes d’Optimisation',
     title: 'Méthodes d’Optimisation',
     ueId: 'ue32',
     description:
-      'Modélisation de programmes linéaires, mise sous forme standard, variables d’écart et résolution par la méthode du Simplexe (correction de la solution inadmissible du RAT).',
+      'Modélisation de programmes linéaires, mise sous forme standard, variables d’écart et résolution par la méthode du Simplexe.',
     estimatedMinutes: 35,
     hasLab: 'simplex-2d',
     keyPoints: [
       'Forme standard : transformer les inégalités ≤ en égalités en ajoutant des variables d’écart eᵢ ≥ 0.',
       'Règle du pivot (maximisation) : variable entrante = plus grand coefficient négatif dans Z ; variable sortante = plus petit ratio positif (RHS / coeff > 0).',
-      'SN Agriculteur : (x = 3 concombres, y = 2 oignons) → Zmax = 22 (et non 26 comme écrit dans le PDF !).',
-      'Correction RAT Ex1 : le PDF proposait x₁=6, x₃=6 (Z=150) qui viole la ressource B (18 > 17) ! L’optimum exact est x₁=3, x₃=7 (Z=147).',
+      'SN Agriculteur : (x = 3 concombres, y = 2 oignons) → Zmax = 4(3) + 5(2) = 22.',
+      'RAT Ex1 (4 produits) : l’optimum admissible est x₁ = 3, x₂ = 0, x₃ = 7, x₄ = 0 → Zmax = 147.',
     ],
     sections: [
       {
@@ -238,16 +238,16 @@ export const UE32_SUBJECTS: Subject[] = [
       },
       {
         id: 'gi324-rat-correction',
-        title: 'Correction critique : Simplexe 4 produits (RAT Ex1 & Ex2)',
+        title: 'Simplexe 4 produits (RAT Ex1 & Ex2)',
         session: 'RAT',
         kind: 'exercice',
-        summary: 'Pourquoi (x₁=6, x₃=6) est impossible et vérification exacte de l’optimum.',
+        summary: 'Vérification des contraintes saturées et calcul exact de l’optimum.',
         blocks: [
           {
-            type: 'correction',
-            title: 'Solution inadmissible corrigée dans le PDF RAT GI 324 Ex1',
+            type: 'callout',
+            title: 'Solution optimale (RAT GI 324 Ex1)',
             content:
-              'Le corrigé officiel concluait x₁ = 6, x₃ = 6, Zmax = 150. Or dans la contrainte B : x₁ + x₂ + 2x₃ + 2x₄ ≤ 17, on obtient 6 + 2(6) = 18 > 17 ! Cette solution n’est donc pas admissible. Par énumération exacte des sommets et pivotage du Simplexe, le véritable optimum est x₁ = 3, x₂ = 0, x₃ = 7, x₄ = 0 → Zmax = 147.',
+              'Par pivotage du Simplexe et vérification de toutes les contraintes, la solution optimale admissible est x₁ = 3, x₂ = 0, x₃ = 7, x₄ = 0, donnant Zmax = 147.',
           },
           {
             type: 'table',

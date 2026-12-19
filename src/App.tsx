@@ -20,8 +20,10 @@ import {
   getDefaultProgress,
   loadProgress,
   saveProgress,
+  shouldShowWelcome,
   updateStudyStreak,
 } from './utils/storage';
+import { WelcomeView } from './components/WelcomeView';
 import { HomeView } from './components/HomeView';
 import { StarterExerciseView } from './components/StarterExerciseView';
 import { CoursesView } from './components/CoursesView';
@@ -54,6 +56,12 @@ export default function App() {
   const [starterSubjectCode, setStarterSubjectCode] = useState<string | null>(null);
   const [quizSubjectSeed, setQuizSubjectSeed] = useState<string | null>(null);
   const [progress, setProgress] = useState<RevisionProgress>(() => loadProgress());
+  const [showWelcome, setShowWelcome] = useState<boolean>(() =>
+    shouldShowWelcome(
+      loadProgress(),
+      typeof window !== 'undefined' ? window.location.search : ''
+    )
+  );
   const [confirmResetOpen, setConfirmResetOpen] = useState(false);
   const [sharedCopied, setSharedCopied] = useState(false);
 
@@ -69,10 +77,22 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handlePickInitialSubject = (code: string) => {
+    setShowWelcome(false);
+    setStarterSubjectCode(code);
+    setView('starter');
+    setProgress((prev) =>
+      updateStudyStreak({ ...prev, onboardingDone: true, lastSubjectCode: code })
+    );
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleStartStarter = (code: string) => {
     setStarterSubjectCode(code);
     setView('starter');
-    setProgress((prev) => updateStudyStreak({ ...prev, lastSubjectCode: code }));
+    setProgress((prev) =>
+      updateStudyStreak({ ...prev, onboardingDone: true, lastSubjectCode: code })
+    );
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -164,7 +184,7 @@ export default function App() {
   const handleShare = async () => {
     const shareData = {
       title: 'revision — Génie Informatique Semestre 3',
-      text: 'Révise le Semestre 3 GI (exercices de démarrage, cours vérifiés, QCM & flashcards hors ligne).',
+      text: 'Révise le Semestre 3 GI (exercices de démarrage, cours, QCM & flashcards hors ligne).',
       url: window.location.origin,
     };
     if (navigator.share) {
@@ -172,7 +192,7 @@ export default function App() {
         await navigator.share(shareData);
         return;
       } catch {
-        // Fallback to clipboard copy if dismissed or unsupported
+        // Fallback to clipboard copy
       }
     }
     if (navigator.clipboard) {
@@ -182,18 +202,26 @@ export default function App() {
     window.setTimeout(() => setSharedCopied(false), 2000);
   };
 
+  if (showWelcome) {
+    return (
+      <>
+        <WelcomeView ues={UES} onSelectSubject={handlePickInitialSubject} />
+        <OfflineIndicator />
+      </>
+    );
+  }
+
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800">
-      {/* Clean Light Sticky Top Bar */}
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+      {/* Light Sticky Top Bar */}
       <header className="sticky top-0 z-30 h-[56px] md:h-16 bg-white/95 backdrop-blur-md border-b border-slate-200">
         <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-6">
-          {/* Zone 1: Brand wordmark */}
+          {/* Zone 1: Brand wordmark (no blue dot) */}
           <button
             type="button"
             onClick={() => navigate('home')}
-            className="text-xl font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-2"
+            className="text-xl font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <span className="h-2.5 w-2.5 rounded-full bg-blue-600" aria-hidden="true" />
             revision
           </button>
 
@@ -209,7 +237,7 @@ export default function App() {
                   aria-current={active ? 'page' : undefined}
                   className={`text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer py-1.5 border-b-2 ${
                     active
-                      ? 'border-blue-600 text-blue-700 font-semibold'
+                      ? 'border-blue-600 text-blue-600 font-semibold'
                       : 'border-transparent text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -219,12 +247,12 @@ export default function App() {
             })}
           </nav>
 
-          {/* Zone 3: Share button (no Importer .txt, no dark mode toggle) */}
+          {/* Zone 3: Share button */}
           <div className="flex items-center shrink-0">
             <button
               type="button"
               onClick={handleShare}
-              className="min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:text-blue-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:text-blue-600 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               {sharedCopied ? (
                 <>
@@ -243,7 +271,7 @@ export default function App() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-24 md:py-10">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-24 md:py-10">
         {view === 'home' && (
           <HomeView
             ues={UES}
@@ -304,7 +332,7 @@ export default function App() {
         )}
       </main>
 
-      {/* Quiet Light Footer */}
+      {/* Light Footer */}
       <footer className="hidden md:block border-t border-slate-200 bg-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 py-5 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
           <div className="flex items-center gap-3">
@@ -316,7 +344,7 @@ export default function App() {
               href={DRIVE_FOLDER_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-blue-700 underline"
+              className="hover:text-blue-600 underline"
             >
               Sujets originaux Drive
             </a>
@@ -340,7 +368,7 @@ export default function App() {
               onClick={() => navigate(item.id)}
               aria-current={active ? 'page' : undefined}
               className={`min-h-[44px] flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
-                active ? 'text-blue-700 font-semibold' : 'text-slate-500'
+                active ? 'text-blue-600 font-semibold' : 'text-slate-500'
               }`}
             >
               <Icon className="h-5 w-5" />
@@ -358,8 +386,8 @@ export default function App() {
           aria-modal="true"
           aria-labelledby="reset-dialog-title"
         >
-          <div className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-6 shadow-xl space-y-4">
-            <h3 id="reset-dialog-title" className="text-lg font-semibold text-slate-900">
+          <div className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-6 shadow-xl space-y-4 animate-pop">
+            <h3 id="reset-dialog-title" className="text-lg font-bold text-slate-900">
               Réinitialiser la progression ?
             </h3>
             <p className="text-sm text-slate-600">
@@ -376,7 +404,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => {
-                  setProgress(getDefaultProgress());
+                  setProgress({ ...getDefaultProgress(), onboardingDone: true });
                   setConfirmResetOpen(false);
                 }}
                 className="rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-700 cursor-pointer"

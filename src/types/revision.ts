@@ -2,18 +2,8 @@ export type UEId = 'ue31' | 'ue32' | 'ue33';
 export type SessionTag = 'SN' | 'RAT' | 'LES DEUX';
 export type NavView = 'home' | 'starter' | 'courses' | 'quiz' | 'flashcards' | 'archives';
 
-export interface RevisionCorrection {
-  id: string;
-  subjectCode: string;
-  session: SessionTag;
-  title: string;
-  pdfClaim: string;
-  verifiedTruth: string;
-  explanation: string;
-}
-
 export interface StudyBlock {
-  type: 'text' | 'bullets' | 'code' | 'formula' | 'table' | 'callout' | 'correction' | 'diagram';
+  type: 'text' | 'bullets' | 'code' | 'formula' | 'table' | 'callout' | 'diagram';
   title?: string;
   content?: string;
   items?: string[];
@@ -64,7 +54,6 @@ export interface QuizQuestion {
   options: string[];
   correctIndex: number;
   explanation: string;
-  correctedPdfNote?: string;
 }
 
 export interface StarterExercise {
@@ -82,7 +71,6 @@ export interface StarterExercise {
   numericAnswer?: number;
   tolerance?: number;
   explanation: string;
-  correctedPdfNote?: string;
 }
 
 export interface Flashcard {
@@ -118,6 +106,7 @@ export interface RevisionProgress {
   lastSubjectCode: string;
   streakDays: number;
   lastStudyDate: string;
+  onboardingDone?: boolean;
 }
 
 export interface ImportedNote {

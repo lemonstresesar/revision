@@ -3,7 +3,7 @@ import { Subject } from '../types/revision';
 export const UE31_SUBJECTS: Subject[] = [
   {
     code: 'GI 311',
-    shortTitle: 'POO (Java & Python)',
+    shortTitle: 'Programmation Orientée Objet',
     title: 'Programmation Orientée Objet',
     ueId: 'ue31',
     description:
@@ -153,9 +153,9 @@ public class Rectangle {
           },
           {
             type: 'callout',
-            title: 'Amélioration sur l’encapsulation (question 2.3)',
+            title: 'Bonne pratique d’encapsulation (question 2.3)',
             content:
-              'Le corrigé initial se contente des modificateurs private. En pratique, retourner directement this.position expose la référence interne : un appelant externe pourrait écrire r.getPosition().setX(999). La copie défensive (new Point(...)) dans le constructeur et le getter garantit une vraie encapsulation.',
+              'Au-delà des modificateurs private, retourner directement this.position expose la référence interne : un appelant externe pourrait écrire r.getPosition().setX(999). La copie défensive (new Point(...)) dans le constructeur et le getter garantit une vraie encapsulation.',
           },
         ],
       },
@@ -207,11 +207,11 @@ if __name__ == "__main__":
   },
   {
     code: 'GI 312',
-    shortTitle: 'ACSI / MERISE',
+    shortTitle: 'Analyse et Conception des Systèmes d’Information II',
     title: 'Analyse et Conception des Systèmes d’Information II',
     ueId: 'ue31',
     description:
-      'Fondamentaux de MERISE, 3 niveaux d’abstraction, 3 sous-systèmes de l’organisation, diagramme de flux, MCT et MOT appliqués à l’inscription universitaire.',
+      'Méthode MERISE : 3 niveaux d’abstraction, 3 sous-systèmes de l’organisation, diagramme de flux, MCT et MOT appliqués à l’inscription universitaire.',
     estimatedMinutes: 25,
     keyPoints: [
       'MERISE : Méthode d’Étude et de Réalisation Informatique pour les Systèmes d’Entreprise.',
@@ -280,15 +280,15 @@ if __name__ == "__main__":
   },
   {
     code: 'GI 313',
-    shortTitle: 'BDD, Excel, ML & UX',
-    title: 'Bases de Données, Statistiques/ML et Ergonomie UX/UI',
+    shortTitle: 'Bases de Données et Ergonomie',
+    title: 'Bases de Données et Ergonomie',
     ueId: 'ue31',
     description:
-      'Fonctions BD Excel, MCD/MLD Commissariat, SQL avancé (avec correction CREATE VIEW), dépendances fonctionnelles, régression linéaire/logistique et lois UX/UI.',
+      'Fonctions BD Excel, MCD/MLD Commissariat, SQL avancé (vues, sous-requêtes), dépendances fonctionnelles, régression linéaire/logistique et ergonomie UX/UI.',
     estimatedMinutes: 40,
     keyPoints: [
       'Excel BD : syntaxe =BDxxx(base_avec_titres; "Nom_Colonne"; zone_de_critères).',
-      'Attention : en SQL standard on écrit CREATE VIEW (et non CREATE VUE comme dans la coquille du corrigé RAT).',
+      'En SQL standard, la création d’une vue utilise toujours le mot-clé anglais CREATE VIEW.',
       'Design Thinking : 5 étapes dans l’ordre exact : Empathie → Définition → Idéation → Prototypage → Test.',
       'Régression linéaire : variable continue (R², MSE). Régression logistique : classe/probabilité (sigmoïde, Accuracy, F1, matrice de confusion).',
     ],
@@ -313,10 +313,10 @@ if __name__ == "__main__":
             ],
           },
           {
-            type: 'correction',
-            title: 'Coquille SQL corrigée (RAT Sujet 1 — Partie 2)',
+            type: 'callout',
+            title: 'Rappel de syntaxe SQL',
             content:
-              'Le corrigé PDF du rattrapage écrivait « CREATE VUE Vue_Admins AS ... ». En SQL standard (PostgreSQL, MySQL, SQLite), le mot-clé est obligatoirement en anglais : CREATE VIEW.',
+              'En SQL standard (PostgreSQL, MySQL, SQLite), la création d’une vue s’écrit toujours en anglais : CREATE VIEW Vue_Admins AS SELECT ...',
           },
           {
             type: 'code',
@@ -404,7 +404,7 @@ WHERE horodatage < CURRENT_TIMESTAMP - INTERVAL '90 days';`,
   },
   {
     code: 'GI 314',
-    shortTitle: 'Réseaux & Télécoms',
+    shortTitle: 'Réseaux et Technologie de la Communication',
     title: 'Réseaux et Technologie de la Communication',
     ueId: 'ue31',
     description:

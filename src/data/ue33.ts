@@ -3,7 +3,7 @@ import { Subject } from '../types/revision';
 export const UE33_SUBJECTS: Subject[] = [
   {
     code: 'GI 331',
-    shortTitle: 'Droit des TIC',
+    shortTitle: 'Droit et Aspects Juridiques des TIC',
     title: 'Droit et Aspects Juridiques des TIC',
     ueId: 'ue33',
     description:
@@ -55,7 +55,7 @@ export const UE33_SUBJECTS: Subject[] = [
   },
   {
     code: 'GI 332',
-    shortTitle: 'Comptabilité OHADA',
+    shortTitle: 'Comptabilité et Méthodes de Gestion',
     title: 'Comptabilité et Méthodes de Gestion',
     ueId: 'ue33',
     description:
@@ -129,7 +129,7 @@ export const UE33_SUBJECTS: Subject[] = [
   {
     code: 'GI 333',
     shortTitle: 'E-Commerce',
-    title: 'E-Commerce & Hébergement Web',
+    title: 'E-Commerce',
     ueId: 'ue33',
     description:
       'Formes de commerce électronique (B2C, B2B, C2C, C2B, G2C), différence e-commerce vs e-business, étapes amont/aval, hébergement, cPanel et WHMCS.',

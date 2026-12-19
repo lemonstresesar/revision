@@ -58,10 +58,10 @@ const DichotomyAndIEEELab: React.FC = () => {
 
   return (
     <div className="space-y-8">
-      <div className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
           <div>
-            <h3 className="text-lg font-semibold text-slate-900">
+            <h3 className="text-lg font-bold text-slate-900">
               Simulateur de dichotomie
             </h3>
             <p className="text-xs text-slate-500">
@@ -80,7 +80,7 @@ const DichotomyAndIEEELab: React.FC = () => {
                 onClick={() => selectPreset(p.id as 'cubic' | 'sqrt2' | 'cosx')}
                 className={`px-2.5 py-1.5 text-xs font-mono rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   fnKey === p.id
-                    ? 'bg-white text-slate-900 shadow-xs'
+                    ? 'bg-white text-blue-600 font-semibold shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -142,7 +142,7 @@ const DichotomyAndIEEELab: React.FC = () => {
                   <td className="py-2 pr-3 text-slate-500">{s.n}</td>
                   <td className="py-2 pr-3">{s.a.toFixed(4)}</td>
                   <td className="py-2 pr-3">{s.b.toFixed(4)}</td>
-                  <td className="py-2 pr-3 font-semibold text-blue-700">{s.c.toFixed(4)}</td>
+                  <td className="py-2 pr-3 font-semibold text-blue-600">{s.c.toFixed(4)}</td>
                   <td className="py-2 pr-3">{s.fc.toFixed(6)}</td>
                   <td className={`py-2 font-semibold ${s.sign === '+' ? 'text-emerald-700' : s.sign === '-' ? 'text-rose-700' : 'text-slate-500'}`}>
                     {s.sign === '+' ? 'Positif (+)' : s.sign === '-' ? 'Négatif (−)' : 'Exact (0)'}
@@ -154,10 +154,10 @@ const DichotomyAndIEEELab: React.FC = () => {
         </div>
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
           <div>
-            <h3 className="text-lg font-semibold text-slate-900">
+            <h3 className="text-lg font-bold text-slate-900">
               Convertisseur IEEE 754 (32 bits)
             </h3>
             <p className="text-xs text-slate-500">
@@ -179,17 +179,17 @@ const DichotomyAndIEEELab: React.FC = () => {
         {ieee && (
           <div className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-2 font-mono text-xs tabular-nums">
-              <div className="md:col-span-2 rounded-lg border border-rose-200 bg-rose-50 p-3">
+              <div className="md:col-span-2 rounded-xl border border-rose-200 bg-rose-50 p-3">
                 <div className="text-rose-700 font-medium mb-1">Signe (1 bit)</div>
                 <div className="text-base font-semibold text-slate-900">{ieee.signBit}</div>
               </div>
-              <div className="md:col-span-4 rounded-lg border border-blue-200 bg-blue-50 p-3">
+              <div className="md:col-span-4 rounded-xl border border-blue-200 bg-blue-50 p-3">
                 <div className="text-blue-700 font-medium mb-1">
                   Exposant (8 bits{ieee.biasedExponent !== null ? ` · ${ieee.biasedExponent}` : ''})
                 </div>
                 <div className="text-base font-semibold tracking-wider text-slate-900">{ieee.exponentBits}</div>
               </div>
-              <div className="md:col-span-6 rounded-lg border border-emerald-200 bg-emerald-50 p-3">
+              <div className="md:col-span-6 rounded-xl border border-emerald-200 bg-emerald-50 p-3">
                 <div className="text-emerald-700 font-medium mb-1">Mantisse (23 bits)</div>
                 <div className="text-sm font-semibold break-all text-slate-900">{ieee.mantissaBits}</div>
               </div>
@@ -217,8 +217,8 @@ const VennAndGraphLab: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
-        <h3 className="text-lg font-semibold text-slate-900 mb-1">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs">
+        <h3 className="text-lg font-bold text-slate-900 mb-1">
           Inclusion-Exclusion (vérification SN GI 321 Q5)
         </h3>
         <p className="text-xs text-slate-500 mb-5">
@@ -245,29 +245,29 @@ const VennAndGraphLab: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono tabular-nums text-sm">
-          <div className="rounded-lg bg-slate-50 border border-slate-200 p-3">
+          <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
             <div className="text-[11px] text-slate-500 font-sans">|A|, |B|, |C|</div>
             <div className="font-semibold mt-0.5">{res.countA}, {res.countB}, {res.countC}</div>
           </div>
-          <div className="rounded-lg bg-slate-50 border border-slate-200 p-3">
+          <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
             <div className="text-[11px] text-slate-500 font-sans">|A∩B|, |A∩C|, |B∩C|</div>
             <div className="font-semibold mt-0.5">{res.countAB}, {res.countAC}, {res.countBC}</div>
           </div>
-          <div className="rounded-lg bg-slate-50 border border-slate-200 p-3">
+          <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
             <div className="text-[11px] text-slate-500 font-sans">|A ∪ B ∪ C|</div>
-            <div className="font-semibold mt-0.5 text-blue-700">{res.union}</div>
+            <div className="font-semibold mt-0.5 text-blue-600">{res.union}</div>
           </div>
-          <div className="rounded-lg bg-emerald-50 border border-emerald-200 p-3">
+          <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3">
             <div className="text-[11px] text-emerald-700 font-sans">Aucune des 3</div>
             <div className="font-bold mt-0.5 text-emerald-800">{res.none}</div>
           </div>
         </div>
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h3 className="text-base font-semibold text-slate-900">
+            <h3 className="text-base font-bold text-slate-900">
               Graphe complet Kₙ (poignées de main)
             </h3>
             <p className="text-xs text-slate-500">
@@ -277,7 +277,7 @@ const VennAndGraphLab: React.FC = () => {
           <div className="flex items-center gap-4">
             <input type="range" min={2} max={30} value={people} onChange={(e) => setPeople(Number(e.target.value))} className="w-36 accent-blue-600" aria-label="Nombre de personnes n" />
             <span className="font-mono tabular-nums text-sm">
-              n = <strong>{people}</strong> → <strong className="text-blue-700">{handshakes}</strong> arêtes
+              n = <strong>{people}</strong> → <strong className="text-blue-600">{handshakes}</strong> arêtes
             </span>
           </div>
         </div>
@@ -311,10 +311,10 @@ const GroupedStatsLab: React.FC = () => {
   const maxCount = Math.max(...stats.rows.map((r) => r.count), 1);
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 space-y-6">
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-6 shadow-xs">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h3 className="text-lg font-semibold text-slate-900">
+          <h3 className="text-lg font-bold text-slate-900">
             Vérificateur statistique des séries en classes
           </h3>
           <p className="text-xs text-slate-500">
@@ -326,7 +326,7 @@ const GroupedStatsLab: React.FC = () => {
             type="button"
             onClick={() => setPreset('sn')}
             className={`px-3 py-1.5 text-xs font-medium rounded-md cursor-pointer ${
-              preset === 'sn' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
+              preset === 'sn' ? 'bg-white text-blue-600 font-semibold shadow-xs' : 'text-slate-600'
             }`}
           >
             SN Salaires (N=17)
@@ -335,7 +335,7 @@ const GroupedStatsLab: React.FC = () => {
             type="button"
             onClick={() => setPreset('rat')}
             className={`px-3 py-1.5 text-xs font-medium rounded-md cursor-pointer ${
-              preset === 'rat' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
+              preset === 'rat' ? 'bg-white text-blue-600 font-semibold shadow-xs' : 'text-slate-600'
             }`}
           >
             RAT Tailles (N=40)
@@ -352,7 +352,7 @@ const GroupedStatsLab: React.FC = () => {
           { label: 'Médiane (Me)', value: stats.median.toFixed(2) },
           { label: 'Q₃ (75 %)', value: stats.q3.toFixed(2) },
         ].map((item) => (
-          <div key={item.label} className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+          <div key={item.label} className="rounded-xl border border-slate-200 bg-slate-50 p-3">
             <div className="text-[11px] font-sans text-slate-500">{item.label}</div>
             <div className="text-base font-semibold text-slate-900 mt-0.5">{item.value}</div>
           </div>
@@ -381,10 +381,10 @@ const SubnetIPv4Lab: React.FC = () => {
   const info = useMemo(() => analyzeIPv4Subnet(ip, prefix), [ip, prefix]);
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 space-y-5">
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-5 shadow-xs">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h3 className="text-lg font-semibold text-slate-900">
+          <h3 className="text-lg font-bold text-slate-900">
             Calculateur de sous-réseau IPv4
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -430,7 +430,7 @@ const SubnetIPv4Lab: React.FC = () => {
             { label: 'Hôtes utilisables', value: info.usableHosts.toLocaleString('fr-FR') },
             { label: 'Classe & Portée', value: `Classe ${info.ipClass} · ${info.isPrivate ? 'Privée' : 'Publique'}` },
           ].map((item) => (
-            <div key={item.label} className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+            <div key={item.label} className="rounded-xl border border-slate-200 bg-slate-50 p-3">
               <div className="text-[11px] font-sans text-slate-500">{item.label}</div>
               <div className="font-semibold mt-0.5 text-slate-900 break-all">{item.value}</div>
             </div>
@@ -469,9 +469,9 @@ const OhadaBalanceLab: React.FC = () => {
   const fmt = (n: number) => n.toLocaleString('fr-FR') + ' FCFA';
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 space-y-5">
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-5 shadow-xs">
       <div>
-        <h3 className="text-lg font-semibold text-slate-900">
+        <h3 className="text-lg font-bold text-slate-900">
           Vérificateur de Bilan & Situation Nette OHADA (SN Ex3)
         </h3>
         <p className="text-xs text-slate-500">
@@ -535,7 +535,7 @@ const OhadaBalanceLab: React.FC = () => {
             </div>
             <div className="flex justify-between items-center pt-1">
               <span className="font-sans text-slate-500">Situation Nette (2 méthodes)</span>
-              <strong className="inline-flex items-center gap-1.5 text-blue-700">
+              <strong className="inline-flex items-center gap-1.5 text-blue-600">
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 {fmt(summary.situationNetteActifNet)}
               </strong>
@@ -560,9 +560,9 @@ const SimplexFarmerLab: React.FC = () => {
   );
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 space-y-5">
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-5 shadow-xs">
       <div>
-        <h3 className="text-lg font-semibold text-slate-900">
+        <h3 className="text-lg font-bold text-slate-900">
           Optimisation linéaire interactive (SN Agriculteur)
         </h3>
         <p className="text-xs text-slate-500">
@@ -593,19 +593,19 @@ const SimplexFarmerLab: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono tabular-nums">
-        <div className="rounded-lg bg-blue-50 border border-blue-200 p-4">
+        <div className="rounded-xl bg-blue-50 border border-blue-200 p-4">
           <div className="text-xs font-sans text-blue-700">Optimum exact (x*, y*)</div>
           <div className="text-xl font-bold text-slate-900 mt-1">
             ({res.optimalX.toFixed(2)}, {res.optimalY.toFixed(2)})
           </div>
         </div>
-        <div className="rounded-lg bg-emerald-50 border border-emerald-200 p-4">
+        <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-4">
           <div className="text-xs font-sans text-emerald-700">Valeur maximale Z*</div>
           <div className="text-xl font-bold text-slate-900 mt-1">
             {res.optimalZ.toFixed(2)}
           </div>
         </div>
-        <div className="rounded-lg bg-slate-50 border border-slate-200 p-4">
+        <div className="rounded-xl bg-slate-50 border border-slate-200 p-4">
           <div className="text-xs font-sans text-slate-500">Contraintes saturées</div>
           <div className="text-xs font-sans font-medium text-slate-800 mt-2">
             {res.bindingConstraints.length > 0 ? res.bindingConstraints.join(' · ') : 'Aucune'}
